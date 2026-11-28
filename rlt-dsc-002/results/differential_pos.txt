@@ -1,0 +1,10 @@
+cases=6000 distinct_rates_observed=47 min=17500 max=520000
+target_limit_compact=1e00ffff
+# boundary coin_age=537492542940 subsidy=765234550472944 expected=765234550472944
+# beyond_boundary coin_age=537492542941 subsidy=-765234550472246 (signed overflow: undefined behaviour; value is this build's observation)
+# pow_reward h=1 23226285000000
+# pow_reward h=2 13000000
+# pow_reward h=210239 13000000
+# pow_reward h=210240 6500000
+# pow_reward h=257322 6500000
+# fails=0

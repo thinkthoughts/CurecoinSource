@@ -1,0 +1,15 @@
+'RltDsc.V1.decode_encode' depends on axioms: [propext, Quot.sound]
+'RltDsc.V1.encode_injective' depends on axioms: [propext, Quot.sound]
+'RltDsc.V1.encode_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltDsc.V1.encode_payload_length' depends on axioms: [propext, Quot.sound]
+'RltDsc.V2.reachable_pow_subsidy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltDsc.V2.table_floor_half' does not depend on any axioms
+'RltDsc.V2.reward_tail' depends on axioms: [propext, Quot.sound]
+'RltDsc.V3.ratePost_range' depends on axioms: [propext, Quot.sound]
+'RltDsc.V3.ratePost_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltDsc.V3.ratePost_is_loop' depends on axioms: [propext, Quot.sound]
+'RltDsc.V4.no_overflow_from_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltDsc.V4.threshold_post_exact' does not depend on any axioms
+'RltDsc.V5.supply_telescopes' depends on axioms: [propext, Quot.sound]
+'RltDsc.V5.pos_fees_destroyed' depends on axioms: [propext, Quot.sound]
+'RltDsc.V5.pow_delta_bound' depends on axioms: [propext, Quot.sound]
