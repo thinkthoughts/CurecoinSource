@@ -1,0 +1,2 @@
+cases=8874 inside_safe_region=7956 (baseline == proposal == exact floor) outside=918 (proposal == 0; baseline is undefined behaviour)
+# fails=0

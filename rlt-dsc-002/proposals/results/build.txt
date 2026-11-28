@@ -1,0 +1,9 @@
+proposals_build ok (55b7852)
+ README.md             |  2 +-
+ src/curecoinrpc.cpp   |  1 +
+ src/curecoinrpc.h     |  1 +
+ src/main.cpp          | 24 +++++++++++++++++++-----
+ src/main.h            |  2 +-
+ src/rpcblockchain.cpp | 32 ++++++++++++++++++++++++++++++++
+ src/wallet.cpp        | 18 ++++++++++++++++++
+ 7 files changed, 73 insertions(+), 7 deletions(-)

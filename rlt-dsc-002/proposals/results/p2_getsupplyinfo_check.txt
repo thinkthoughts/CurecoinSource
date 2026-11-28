@@ -1,0 +1,8 @@
+powsubsidybound 26265418.5 ok
+premine 23226285.0 ok
+powcutoffheight 257322 ok
+stakeratemin 0.0475 ok
+stakeratemax 0.52 ok
+registrationoutputvalue 0.01 ok
+moneysupply 30000000.0 ok
+# fails=0
