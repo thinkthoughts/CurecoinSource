@@ -1,0 +1,26 @@
+# RLT-DSC-002b required evidence inventory (hand-registered; independent of
+# evidence_manifest.json). One repository-relative path per line, sorted.
+# Excluded by design (regenerated and byte-compared by the CI pipeline instead,
+# because they are produced by runs of this gate): rlt-dsc-002b/results/negative_controls_2b.txt,
+# rlt-dsc-002b/results/ci_record_2b.json.
+rlt-dsc-001/results/baseline_manifest.txt
+rlt-dsc-001/results/constants.txt
+rlt-dsc-001/results/emission.txt
+rlt-dsc-001/results/extracted_sha256.txt
+rlt-dsc-001/results/pos_reward.txt
+rlt-dsc-001/results/pow_reward.txt
+rlt-dsc-001/results/registration.txt
+rlt-dsc-002/results/differential_pos.txt
+rlt-dsc-002/results/lean_axioms.txt
+rlt-dsc-002/results/lean_build.txt
+rlt-dsc-002/results/lean_forbidden_scan.txt
+rlt-dsc-002/results/lean_sha256.txt
+rlt-dsc-002/results/rlt-dsc-001-rerun.txt
+rlt-dsc-002a/results/ci_negative_control.txt
+rlt-dsc-002a/results/ci_record.json
+rlt-dsc-002a/results/f1_decoder_crosscheck.txt
+rlt-dsc-002a/results/negative_controls.txt
+rlt-dsc-002b/results/crosscheck_2b.txt
+rlt-dsc-002b/results/doc_lint.txt
+rlt-dsc-002b/results/identity_summary.txt
+rlt-dsc-002b/results/reproductions.txt

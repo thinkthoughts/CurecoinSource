@@ -1,0 +1,62 @@
+{
+ "baseline_commit": "a3eb106715638e316eb03af383dc27aad2e89536",
+ "baseline_tree": "fed743db72bbc8b4c63d07d098885176e85a442d",
+ "parent_commit": "398958c8cde739327f6c6051ff1d44fa05e14d9b",
+ "lean_toolchain": "leanprover/lean4:v4.15.0",
+ "gate_line": "RLT-GATE-2b: PASS constants=603 safe=338 compiler_artefacts=265 modules=16 statements=61",
+ "library_modules": [
+  "RltDsc.V1Registration",
+  "RltDsc.V2PowSchedule",
+  "RltDsc.V3PosBisection",
+  "RltDsc.V4Overflow",
+  "RltDsc.V5Ledger",
+  "RltDsc",
+  "RltDsc002a.V1Perm",
+  "RltDsc002a.V2Terms",
+  "RltDsc002a.V4Conditions",
+  "RltDsc002a.V5Burn",
+  "RltDsc002a",
+  "RltDsc002b.DecodeP1",
+  "RltDsc002b.V4Interp",
+  "RltDsc002b.V2Attain",
+  "RltDsc002b.Classification",
+  "RltDsc002b"
+ ],
+ "identity_counts": {
+  "meta": 603,
+  "stmt": 603,
+  "proof": 206,
+  "defn": 377
+ },
+ "decl_identity_sha256": "66ccf1746c4f5d373629b5b669887f0ffbfe3567c3cd1a0b2db4a8f386bacf30",
+ "evidence_inventory_sha256": "155f5f8053cefca2d23daf33ba0fc91f95a1bf2037fcbd3e7725e0b91fbfe862",
+ "evidence_inventory_count": 21,
+ "library_source_dirs": [
+  "RltDsc",
+  "RltDsc002a",
+  "RltDsc002b"
+ ],
+ "library_root_files": [
+  "RltDsc.lean",
+  "RltDsc002a.lean",
+  "RltDsc002b.lean"
+ ],
+ "forbidden_tokens": [
+  "sorry",
+  "admit",
+  "native_decide",
+  "implemented_by",
+  "extern",
+  "unsafe",
+  "partial",
+  "opaque",
+  "axiom",
+  "debug.skipKernelTC",
+  "ofReduceBool",
+  "run_cmd",
+  "#eval",
+  "import Lean",
+  "initialize",
+  "builtin_initialize"
+ ]
+}

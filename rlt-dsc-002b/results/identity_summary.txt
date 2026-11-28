@@ -1,0 +1,10 @@
+gate: RLT-GATE-2b: PASS constants=603 safe=338 compiler_artefacts=265 modules=16 statements=61
+constants by kind: {'axiom': 14, 'ctor': 3, 'def': 374, 'induct': 3, 'rec': 3, 'thm': 206}
+unsafe/partial by kind (compiler artefacts): {'axiom': 14, 'def': 251}
+identity components: {'defn': 377, 'meta': 603, 'proof': 206, 'stmt': 603}
+  stmt  = statement identity (type) for every constant
+  proof = proof-term identity (theorems only)
+  defn  = definition identity (definition bodies, recursor rules)
+  meta  = kind, module, universe params, safety, reducibility, kind-specific header
+identity_dump_sha256: 2e9e70bb7899a6aef69447957009ce31a112a79444a8d9afb30ee6ce478205cd bytes: 1510059
+# fails=0

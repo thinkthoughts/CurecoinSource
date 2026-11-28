@@ -1,0 +1,13 @@
+ok   H3 EC1/EC2 classified as sufficient
+ok   H3 non-necessity stated
+ok   H3 no necessity claim
+ok   H3 no unconditional reachability
+ok   H3 four notions separated
+ok   H4 attainment scoped to the abstract model
+ok   H4 no consensus-valid attaining history claimed
+ok   H2 proof-term identity distinguished
+ok   H2 old text manifest described without proof terms
+ok   H6 notions separated
+ok   H6 what a spend falsifies
+ok   status: independent acceptance pending
+# fails=0

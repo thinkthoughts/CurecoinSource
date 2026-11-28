@@ -1,0 +1,12 @@
+vectors=76 lean_outputs=76 genuine_permutations=67
+columns: decodeP | decodeStrict(002a) | decodeP1(002b) | classify per output
+  H5 empty registration (CFA: + 16 NUL): []|[]|none|[true]
+  H5 NUL-containing name: [97, 0, 98]|none|none|[false]
+  H5 non-printable byte 0x7f: [127]|none|none|[true]
+  H5 natural-number byte 300: [300]|none|none|[true]
+  H5 byte 256: [256]|none|none|[true]
+  H6 lone CF2 output: none|none|none|[true]
+  H6 lone CF1 short output: none|none|none|[true]
+  H6 CF1 short + CF2 (non-canonical split): none|none|none|[true, true]
+  empty list: none|none|none|[]
+# fails=0
