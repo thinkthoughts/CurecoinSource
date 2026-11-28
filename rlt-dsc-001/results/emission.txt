@@ -1,0 +1,7 @@
+brackets=26 halving_steps=23 final_value_units=1 from_height=4835520
+every step equals floor(previous/2): True
+reachable_pow_subsidy_heights_1..257322_units 26265418500000
+closed_form_units 26265418500000  match=True
+reachable_pow_subsidy_CURE 26265418.500000  premine_share=88.4291%
+halving_heights_beyond_HF_BLOCK_unreachable_on_mainnet 22
+# fails=0

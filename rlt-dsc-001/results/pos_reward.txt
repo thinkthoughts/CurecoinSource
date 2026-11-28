@@ -1,0 +1,9 @@
+post_hf=False targets=173 max_iterations=4 rate_at_target_limit=130000 (13.00%/coin-year) rate_at_hardest_sampled=17500 (1.75%/coin-year)
+post_hf=True targets=173 max_iterations=6 rate_at_target_limit=520000 (52.00%/coin-year) rate_at_hardest_sampled=47500 (4.75%/coin-year)
+decision_tree post_hf=False depth=4 reachable_rates=16 min=17500 (1.75%) max=130000 (13.00%)
+decision_tree post_hf=True depth=6 reachable_rates=64 min=47500 (4.75%) max=520000 (52.00%)
+overflow_free_iff_coin_age_le pre_hf_max rate=130000 max_coin_days=2149970171761 (= 13781.9 days at MAX_MONEY/COIN coins)
+overflow_free_iff_coin_age_le post_hf_max rate=520000 max_coin_days=537492542940 (= 3445.5 days at MAX_MONEY/COIN coins)
+type_level_coin_age_bound_single_input 7754802060416 coin-days (exceeds threshold: True)
+example subsidy rate=40000 coin_age=365243 -> 40000063 units
+# fails=0
