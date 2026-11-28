@@ -1,0 +1,16 @@
+genuine_permutation_vectors=93 (all orderings of 11 names, 1-4 outputs) adversarial_vectors=13
+  empty list: rejected by decodeP and decodeStrict
+  lone CF1: rejected by decodeP and decodeStrict
+  duplicate chunk: rejected by decodeP and decodeStrict
+  missing chunk (two of three): rejected by decodeP and decodeStrict
+  extra output: rejected by decodeP and decodeStrict
+  marker A inside multi: rejected by decodeP and decodeStrict
+  unknown marker 5: rejected by decodeP and decodeStrict
+  index swapped between chunks: decodeP accepts a different genuine encoding; decodeStrict accepts
+  non-zero byte after padding: decodeP accepts a different genuine encoding; decodeStrict rejects (non-printable name)
+  wrong length 21: rejected by decodeP and decodeStrict
+  corrupted prefix: rejected by decodeP and decodeStrict
+  short first chunk (non-canonical split): rejected by decodeP and decodeStrict
+  five outputs: rejected by decodeP and decodeStrict
+lean_outputs=106 vectors=106
+# fails=0

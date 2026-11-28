@@ -1,0 +1,30 @@
+# RLT-DSC-002a P6 — GitHub Actions workflow DESIGN (inactive).
+# Stored outside .github/workflows on purpose: installing it is a maintainer
+# decision. It uses no third-party actions; every tool is pinned.
+name: rlt-dsc-verify
+on:
+  workflow_dispatch:
+    inputs:
+      commit: { description: "commit to verify", required: true }
+permissions: { contents: read }
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Fetch exact commit (no third-party actions)
+        run: |
+          git init repo && cd repo
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          git fetch --depth=200 origin "${{ inputs.commit }}" a3eb106715638e316eb03af383dc27aad2e89536
+          git checkout --detach "${{ inputs.commit }}"
+      - name: Toolchain (pinned)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libboost-all-dev=1.83.0.1ubuntu2 libssl-dev libdb++-dev=1:5.3.21ubuntu2 build-essential
+          curl -sSfL -o elan-init.sh https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  elan-init.sh" | sha256sum -c -
+          bash elan-init.sh -y --default-toolchain leanprover/lean4:v4.15.0 --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Pipeline (fails closed)
+        run: cd repo && rlt-dsc-002a/ci/run_ci.sh "${{ inputs.commit }}"

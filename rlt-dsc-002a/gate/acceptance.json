@@ -1,0 +1,41 @@
+{
+ "baseline_commit": "a3eb106715638e316eb03af383dc27aad2e89536",
+ "baseline_tree": "fed743db72bbc8b4c63d07d098885176e85a442d",
+ "research_parent": "af672cb71d3377137f4ba459268c997929591923",
+ "lean_toolchain": "leanprover/lean4:v4.15.0",
+ "gate_line": "RLT-GATE: PASS checks=544 declarations=167 registered=167 statements=42",
+ "declaration_count": 167,
+ "forbidden_tokens": [
+  "sorry",
+  "admit",
+  "native_decide",
+  "implemented_by",
+  "extern",
+  "unsafe",
+  "partial def",
+  "opaque",
+  "debug.skipKernelTC",
+  "Lean.ofReduceBool",
+  "ofReduceBool"
+ ],
+ "forbidden_line_starts": [
+  "axiom ",
+  "private axiom",
+  "noncomputable axiom"
+ ],
+ "lean_source_dirs": [
+  "rlt-dsc-002/lean/RltDsc",
+  "rlt-dsc-002/lean/RltDsc002a"
+ ],
+ "evidence_globs": [
+  "rlt-dsc-001/results/*.txt",
+  "rlt-dsc-002/results/*.txt",
+  "rlt-dsc-002a/results/*.txt",
+  "rlt-dsc-002a/results/*.json"
+ ],
+ "evidence_exclude": [
+  "rlt-dsc-002a/results/gate_record.json",
+  "rlt-dsc-002a/results/negative_controls.txt",
+  "rlt-dsc-002a/results/ci_record.json"
+ ]
+}
