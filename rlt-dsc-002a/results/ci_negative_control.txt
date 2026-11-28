@@ -1,0 +1,12 @@
+CI pipeline negative control (local throwaway commit, never pushed)
+parent: b6c278c ; mutation: rlt-dsc-001/results/emission.txt "# fails=0" -> "# fails=1"
+[PASS] S0_identity (rc=0)
+[PASS] S1_upstream_unchanged (rc=0)
+[FAIL] S2_dsc001_evidence (rc=1)
+[PASS] S3_dsc002_evidence (rc=0)
+[PASS] S4_f1_crosscheck (rc=0)
+[PASS] S5_gate (rc=0)
+[PASS] S6_negative_controls (rc=0)
+ "result": "FAIL"
+pipeline exit=1
+note: S2 regenerates the RLT-DSC-001 results and detects the mismatch; later stages read the regenerated file, so S2 is the load-bearing check for that evidence.

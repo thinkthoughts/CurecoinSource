@@ -1,0 +1,42 @@
+{
+ "commit": "b6c278cdcfaff849703f1a8fd82394a25102732a",
+ "tree": "f7976deb1776aa2bca5e4e397d4b9ab266bf5e56",
+ "stages": {
+  "S0_identity": {
+   "rc": 0,
+   "seconds": 0,
+   "ok": true
+  },
+  "S1_upstream_unchanged": {
+   "rc": 0,
+   "seconds": 0,
+   "ok": true
+  },
+  "S2_dsc001_evidence": {
+   "rc": 0,
+   "seconds": 1,
+   "ok": true
+  },
+  "S3_dsc002_evidence": {
+   "rc": 0,
+   "seconds": 146,
+   "ok": true
+  },
+  "S4_f1_crosscheck": {
+   "rc": 0,
+   "seconds": 5,
+   "ok": true
+  },
+  "S5_gate": {
+   "rc": 0,
+   "seconds": 7,
+   "ok": true
+  },
+  "S6_negative_controls": {
+   "rc": 0,
+   "seconds": 75,
+   "ok": true
+  }
+ },
+ "result": "PASS"
+}
