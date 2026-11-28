@@ -5,7 +5,7 @@
 set -euo pipefail
 ROOT=$(git rev-parse --show-toplevel); cd "$ROOT"
 R=rlt-dsc-002/results; mkdir -p $R
-rlt-dsc-001/run_all.sh > $R/rlt-dsc-001-rerun.txt          # previous evidence still reproduces
+rlt-dsc-001/run_all.sh | grep -v "^upstream_files_changed" > $R/rlt-dsc-001-rerun.txt   # previous evidence still reproduces (its file-change count predates rlt-dsc-002 paths; the count below supersedes it)
 ( cd rlt-dsc-002/lean && lake build 2>&1 | tail -1 ) > $R/lean_build.txt
 cat > /tmp/rlt-dsc-002-axioms.lean <<'LEAN'
 import RltDsc
