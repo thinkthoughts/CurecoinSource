@@ -2359,6 +2359,24 @@ std::string CWallet::SendRegistrationTx(const std::string& username, std::string
         return "";
     }
 
+    // RLT-DSC-002 proposal P1 (wallet policy, consensus unchanged): accept only
+    // non-empty printable ASCII (0x20-0x7E). Then byte length equals character
+    // length (matching the 64-character message), no UTF-8 sequence can be split
+    // across 16-byte chunks, and no NUL byte can be lost to the NUL padding, so
+    // every accepted username decodes back exactly (Lean: RltDsc.P1.decode_encode_valid).
+    // The encoding of every accepted username is byte-identical to the baseline.
+    if (username.empty()) {
+        strError = "Username is empty.";
+        return "";
+    }
+    for (std::string::size_type i = 0; i < username.size(); ++i) {
+        unsigned char c = (unsigned char)username[i];
+        if (c < 0x20 || c > 0x7e) {
+            strError = "Username must use printable ASCII characters (letters, digits, punctuation, space).";
+            return "";
+        }
+    }
+
     // --- SCENARIO A: SINGLE OUTPUT (<= 16 chars) ---
     if (username.length() <= 16) {
         std::string payload = "CFA:" + username;
