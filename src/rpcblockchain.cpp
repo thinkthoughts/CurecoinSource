@@ -129,6 +129,38 @@ json_spirit::Value getblockcount(const json_spirit::Array& params, bool fHelp)
 }
 
 
+// RLT-DSC-002 proposal P2 (read-only RPC, consensus unchanged): publish the
+// recorded money supply next to the consensus emission bounds that RLT-DSC-002
+// proves in Lean (V2 reachable PoW subsidy, V3 stake-rate range, V5 ledger),
+// so that anyone can compare chain state with the checked specification.
+json_spirit::Value getsupplyinfo(const json_spirit::Array& params, bool fHelp)
+{
+    if (fHelp || params.size() != 0)
+        throw std::runtime_error(
+            "getsupplyinfo\n"
+            "Returns the recorded money supply at the tip and the consensus emission bounds.\n"
+            "moneysupply includes registration outputs and any other provably unspendable outputs.");
+
+    json_spirit::Object obj;
+    obj.push_back(json_spirit::Pair("height", nBestHeight));
+    if (pindexBest)
+    {
+        obj.push_back(json_spirit::Pair("moneysupply", ValueFromAmount(pindexBest->nMoneySupply)));
+        obj.push_back(json_spirit::Pair("tipmint", ValueFromAmount(pindexBest->nMint)));
+    }
+    int64 nPowSubsidyBound = 0;
+    for (int h = 1; h <= (int)HF_BLOCK; ++h)
+        nPowSubsidyBound += GetProofOfWorkReward(h, 0, 0);
+    obj.push_back(json_spirit::Pair("powcutoffheight", (int)HF_BLOCK));
+    obj.push_back(json_spirit::Pair("powsubsidybound", ValueFromAmount(nPowSubsidyBound)));
+    obj.push_back(json_spirit::Pair("premine", ValueFromAmount(GetProofOfWorkReward(1, 0, 0))));
+    obj.push_back(json_spirit::Pair("stakeratemin", ValueFromAmount(47500)));   // per coin-year, post-HF (Lean V3)
+    obj.push_back(json_spirit::Pair("stakeratemax", ValueFromAmount(520000)));  // per coin-year, post-HF (Lean V3)
+    obj.push_back(json_spirit::Pair("registrationoutputvalue", ValueFromAmount(10000)));
+    return obj;
+}
+
+
 json_spirit::Value getdifficulty(const json_spirit::Array& params, bool fHelp)
 {
     if (fHelp || params.size() != 0)
