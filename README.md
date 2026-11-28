@@ -14,7 +14,7 @@ Setup for earning CureCoin only using the standard Folding@home client:
 1. Install the [Folding@home software](https://foldingathome.org/start-folding/).
 2. Pick a Folding@home Username & get a [Passkey](https://apps.foldingathome.org/getpasskey).
 3. Enter `224497` as the Folding@home Team number.
-4. Register on the [Curecoin Research Core website](https://researchcore.curecoin.net/) with the **exact** same username (50 characters or less, **CaSE SensiTIVE**) used in Folding@home.
+4. Register on the [Curecoin Research Core website](https://researchcore.curecoin.net/) with the **exact** same username (50 characters or less, **CaSE SensiTIVE**) used in Folding@home. The wallet's on-chain *Research → Register for Research…* option accepts up to 64 printable ASCII characters.
 5. Complete some Folding@home Work Units, and expect your CureCoins within 24-32 hours!
 
 ---

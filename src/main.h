@@ -33,7 +33,7 @@ static const int64 MIN_TX_FEE = 0.0001 * COIN;
 static const int64 MIN_RELAY_TX_FEE = MIN_TX_FEE;
 static const int64 MAX_MONEY = 156000000 * COIN;//156 million
 static const int64 MAX_MINT_PROOF_OF_WORK = 13 * COIN;	//Lucky number 13 Coins per block 
-static const int64 MAX_MINT_PROOF_OF_STAKE = 0.01 * MAX_MINT_PROOF_OF_WORK;	//1% annual interest reward the folders and holders
+static const int64 MAX_MINT_PROOF_OF_STAKE = 0.01 * MAX_MINT_PROOF_OF_WORK;	// pre-hardfork stake-rate cap: 130000 = 0.13 COIN per coin-year (13%); reachable rates 1.75%-13% depending on PoS difficulty (RLT-DSC-002 V3)
 static const int64 MIN_TXOUT_AMOUNT = MIN_TX_FEE;
 static const unsigned int MAX_TX_COMMENT_LEN = 268; // curecoin: 256 bytes + 12 little extra
 static const unsigned int HF_BLOCK = 257322; // testing hotwire 220000; // hardfork's block height

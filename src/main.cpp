@@ -1046,8 +1046,8 @@ int64 GetProofOfStakeReward(int64 nCoinAge, unsigned int nBits, unsigned int nTi
 
     // Stage 2 of emission process is PoS-based. It will be active on mainNet since 20 Jun 2013.
 
-    CBigNum bnRewardCoinYearLimit = MAX_MINT_PROOF_OF_STAKE; // Base stake mint rate, 100% year interest
-    if (nBestHeight > (int)HF_BLOCK) bnRewardCoinYearLimit = (int64)(0.04 * MAX_MINT_PROOF_OF_WORK); // 4% hardfork
+    CBigNum bnRewardCoinYearLimit = MAX_MINT_PROOF_OF_STAKE; // pre-hardfork cap 0.13 COIN per coin-year (13%)
+    if (nBestHeight > (int)HF_BLOCK) bnRewardCoinYearLimit = (int64)(0.04 * MAX_MINT_PROOF_OF_WORK); // hardfork cap 520000 = 0.52 COIN per coin-year (52%); reachable rates 4.75%-52% (RLT-DSC-002 V3)
     CBigNum bnTarget;
     bnTarget.SetCompact(nBits);
     CBigNum bnTargetLimit = bnProofOfStakeLimit;
@@ -1062,7 +1062,7 @@ int64 GetProofOfStakeReward(int64 nCoinAge, unsigned int nBits, unsigned int nTi
     // nRewardCoinYear = 1 / (posdiff ^ 1/4)
 
     CBigNum bnLowerBound = 1 * CENT; // Lower interest bound is 1% per year
-    if (nBestHeight > (int)HF_BLOCK) bnLowerBound = 4 * CENT;
+    if (nBestHeight > (int)HF_BLOCK) bnLowerBound = 4 * CENT; // hardfork lower search bound 4%; the returned upper end is at least 4.75% (RLT-DSC-002 V3)
     CBigNum bnUpperBound = bnRewardCoinYearLimit;
     while (bnLowerBound + CENT <= bnUpperBound)
     {
@@ -1075,7 +1075,7 @@ int64 GetProofOfStakeReward(int64 nCoinAge, unsigned int nBits, unsigned int nTi
             bnLowerBound = bnMidValue;
     }
     nRewardCoinYear = bnUpperBound.getuint64();
-    if (nBestHeight > (int)HF_BLOCK) nRewardCoinYear = std::min(nRewardCoinYear, (int64)(0.04 * MAX_MINT_PROOF_OF_WORK)); // 4% hardfork
+    if (nBestHeight > (int)HF_BLOCK) nRewardCoinYear = std::min(nRewardCoinYear, (int64)(0.04 * MAX_MINT_PROOF_OF_WORK)); // hardfork cap 520000 (52% per coin-year)
     else nRewardCoinYear = std::min(nRewardCoinYear, MAX_MINT_PROOF_OF_STAKE);
 
 
