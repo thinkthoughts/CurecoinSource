@@ -1079,7 +1079,21 @@ int64 GetProofOfStakeReward(int64 nCoinAge, unsigned int nBits, unsigned int nTi
     else nRewardCoinYear = std::min(nRewardCoinYear, MAX_MINT_PROOF_OF_STAKE);
 
 
-    int64 nSubsidy = nRewardCoinYear * nCoinAge * 33 / (365 * 33 + 8) ;
+    // RLT-DSC-002 proposal P4 (CONSENSUS-TOUCHING; activate only by coordinated
+    // network upgrade). The baseline evaluates rate * coinAge * 33 in signed
+    // int64, which is undefined behaviour above 537,492,542,940 coin-days at the
+    // 520000 cap (Lean: RltDsc.V4.threshold_post_exact). Here the product is
+    // formed in CBigNum: inside the safe region the result is identical to the
+    // baseline (exact integer arithmetic in both); outside it the subsidy is 0,
+    // a deterministic and non-inflationary rule for a region that, under the V4
+    // supply premise, the chain cannot reach.
+    CBigNum bnSubsidy = CBigNum((long long)nRewardCoinYear) * CBigNum((long long)nCoinAge) * 33;
+    int64 nSubsidy = 0;
+    if (nCoinAge >= 0 && bnSubsidy <= CBigNum((long long)0x7fffffffffffffffLL))
+    {
+        CBigNum bnQuotient = bnSubsidy / (365 * 33 + 8);
+        nSubsidy = (int64)bnQuotient.getuint64();
+    }
 
     if (fDebug && GetBoolArg("-printcreation"))
         printf("GetProofOfStakeReward(): create=%s nCoinAge=%" PRI64d " nBits=%d\n", FormatMoney(nSubsidy).c_str(), nCoinAge, nBits);
