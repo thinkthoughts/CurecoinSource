@@ -3,6 +3,7 @@
 component, safe/artefact split, SHA-256 of the full dump. Usage: identity_summary.py <lean dir>"""
 import collections, hashlib, re, subprocess, sys
 lean = sys.argv[1]
+subprocess.run(["lake", "build", "RltDscGate"], cwd=lean, capture_output=True, text=True, check=True)  # self-sufficient in a fresh clone
 dump = subprocess.run(["lake", "env", "lean", "gate2b/identity.lean"], cwd=lean, capture_output=True, text=True, check=True).stdout
 gate = subprocess.run(["lake", "env", "lean", "gate2b/run_gate.lean"], cwd=lean, capture_output=True, text=True, check=True).stdout
 kinds, comps, unsafe = collections.Counter(), collections.Counter(), collections.Counter()

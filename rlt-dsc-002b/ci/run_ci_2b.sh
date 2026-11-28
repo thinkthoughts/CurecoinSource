@@ -27,6 +27,7 @@ stage S3_dsc002_evidence bash -c 'rlt-dsc-002/run_all.sh && git diff --exit-code
 stage S4_dsc002a_f1 bash -c 'python3 -I rlt-dsc-002a/harness/f1_decoder_crosscheck.py rlt-dsc-002/lean > rlt-dsc-002a/results/f1_decoder_crosscheck.txt && git diff --exit-code -- rlt-dsc-002a/results/f1_decoder_crosscheck.txt'
 stage S5_dsc002a_gate bash -c 'python3 -I rlt-dsc-002a/gate/gate.py'
 stage S6_dsc002b_records bash -c '
+  ( cd rlt-dsc-002/lean && lake build RltDsc RltDsc002a RltDsc002b RltDscGate ) &&
   python3 -I rlt-dsc-002b/harness/crosscheck_2b.py rlt-dsc-002/lean > '"$R"'/crosscheck_2b.txt &&
   python3 -I rlt-dsc-002b/harness/identity_summary.py rlt-dsc-002/lean > '"$R"'/identity_summary.txt &&
   python3 -I rlt-dsc-002b/harness/doc_lint.py RLT-DSC-002b-REPORT.md > '"$R"'/doc_lint.txt &&
