@@ -1,0 +1,8 @@
+First isolated pipeline run on 8f66d29 (fresh clone):
+[PASS] S0..S5
+[FAIL] S6_dsc002b_records: identity_summary.py -> `lake env lean gate2b/identity.lean` exit 1
+       (RltDscGate is not a default Lake target; nothing in a fresh clone had built it)
+[FAIL] S7_dsc002b_gate: consequence (identity_summary.txt regenerated empty; evidence hash mismatch)
+Run stopped; fixed in 08c26b7 (explicit `lake build ... RltDscGate` in S6 and in identity_summary.py).
+Second run on 08c26b7: all 10 stages PASS (ci_record_2b.json).
+The working tree had passed locally only because RltDscGate was already built there.
