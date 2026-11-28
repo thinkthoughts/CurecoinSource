@@ -8,7 +8,7 @@ P=rlt-dsc-002/proposals; R=$P/results; T=$(mktemp -d)
 BASEBIN=$(rlt-dsc-002/harness/build_baseline.sh | tail -1)
 BWT=${BASELINE_WORKTREE:-$ROOT/../build-baseline}
 make -C src -f makefile.unix -j"$(nproc)" USE_UPNP=- curecoind > $T/build.log 2>&1
-echo "proposals_build ok ($(git rev-parse --short HEAD))" > $R/build.txt
+echo "proposals_build ok; src_tree $(git rev-parse HEAD:src)" > $R/build.txt
 git diff --stat $BASE HEAD -- src README.md >> $R/build.txt
 # P1: verbatim extraction from baseline and proposal
 SIG="std::string CWallet::SendRegistrationTx(const std::string& username, std::string& strError)"

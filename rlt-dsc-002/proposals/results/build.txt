@@ -1,4 +1,4 @@
-proposals_build ok (fccf05c)
+proposals_build ok; src_tree d22769b6c8ab9f836cc028187d987f0dd683fdc4
  README.md             |  2 +-
  src/curecoinrpc.cpp   |  1 +
  src/curecoinrpc.h     |  1 +
