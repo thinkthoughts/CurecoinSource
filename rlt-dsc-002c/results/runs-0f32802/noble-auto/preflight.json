@@ -1,0 +1,134 @@
+{
+ "requested": "auto",
+ "chosen": "full",
+ "satisfied_profiles": [
+  "lean",
+  "core",
+  "full"
+ ],
+ "supported": true,
+ "missing": [],
+ "os": "Ubuntu 24.04.5 LTS",
+ "checks": [
+  {
+   "profile": "lean",
+   "name": "git",
+   "ok": true,
+   "detail": "git version 2.43.0"
+  },
+  {
+   "profile": "info",
+   "name": "git ls-tree --format (legacy pipelines only)",
+   "ok": true,
+   "detail": "supported"
+  },
+  {
+   "profile": "lean",
+   "name": "python3 >= 3.8",
+   "ok": true,
+   "detail": "3.12.3"
+  },
+  {
+   "profile": "lean",
+   "name": "bash",
+   "ok": true,
+   "detail": "/usr/bin/bash"
+  },
+  {
+   "profile": "lean",
+   "name": "grep",
+   "ok": true,
+   "detail": "/usr/bin/grep"
+  },
+  {
+   "profile": "lean",
+   "name": "sed",
+   "ok": true,
+   "detail": "/usr/bin/sed"
+  },
+  {
+   "profile": "lean",
+   "name": "awk",
+   "ok": true,
+   "detail": "/usr/bin/awk"
+  },
+  {
+   "profile": "lean",
+   "name": "elan",
+   "ok": true,
+   "detail": "leanprover/lean4:v4.15.0; leanprover/lean4:v4.36.0"
+  },
+  {
+   "profile": "lean",
+   "name": "toolchain leanprover/lean4:v4.15.0 installed",
+   "ok": true,
+   "detail": "installed"
+  },
+  {
+   "profile": "lean",
+   "name": "lean 4.15.0 selected via ELAN_TOOLCHAIN",
+   "ok": true,
+   "detail": "Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)"
+  },
+  {
+   "profile": "lean",
+   "name": "lake (Lean 4.15.0)",
+   "ok": true,
+   "detail": "Lake version 5.0.0-1165156 (Lean version 4.15.0)"
+  },
+  {
+   "profile": "info",
+   "name": "operator default lean (left unchanged)",
+   "ok": true,
+   "detail": "Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)"
+  },
+  {
+   "profile": "core",
+   "name": "g++",
+   "ok": true,
+   "detail": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  {
+   "profile": "core",
+   "name": "g++ C++11 compile",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "profile": "full",
+   "name": "make",
+   "ok": true,
+   "detail": "/usr/bin/make"
+  },
+  {
+   "profile": "full",
+   "name": "objcopy",
+   "ok": true,
+   "detail": "/usr/bin/objcopy"
+  },
+  {
+   "profile": "full",
+   "name": "Boost (system, filesystem, program_options, thread)",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "profile": "full",
+   "name": "OpenSSL development (ssl, crypto)",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "profile": "full",
+   "name": "Berkeley DB C++ (db_cxx)",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "profile": "full",
+   "name": "zlib",
+   "ok": true,
+   "detail": "ok"
+  }
+ ]
+}

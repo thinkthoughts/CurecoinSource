@@ -1,0 +1,36 @@
+{
+ "commit": "0f32802be06020a2c41bd95d38486ff2aa6c2d92",
+ "profile_requested": "full",
+ "profile_chosen": "full",
+ "result": "UNSUPPORTED",
+ "stages": {
+  "S0_preflight": {
+   "rc": 3,
+   "seconds": 0,
+   "status": "UNSUPPORTED"
+  }
+ },
+ "evidence": null,
+ "environment_metadata": {
+  "os": "Ubuntu 22.04.5 LTS",
+  "kernel": "6.18.44-fc-v880",
+  "git": "git version 2.34.1",
+  "python": "3.10.12",
+  "gxx": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "lean_selected": "Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)",
+  "operator_default_lean_before": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "operator_default_lean_after": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "operator_default_unchanged": true,
+  "satisfied_profiles": [
+   "lean",
+   "core"
+  ],
+  "missing_for_requested": [
+   "Boost (system, filesystem, program_options, thread)",
+   "OpenSSL development (ssl, crypto)",
+   "Berkeley DB C++ (db_cxx)",
+   "zlib"
+  ]
+ },
+ "environment_identity_sha256": "d02170f5b3ef69817ebc5c898152138d4a5fd1ba6bf38a0fec09acff35c603dc"
+}

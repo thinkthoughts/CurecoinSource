@@ -1,0 +1,32 @@
+{
+ "commit": "0f32802be06020a2c41bd95d38486ff2aa6c2d92",
+ "profile_requested": "lean",
+ "profile_chosen": "lean",
+ "result": "UNSUPPORTED",
+ "stages": {
+  "S0_preflight": {
+   "rc": 3,
+   "seconds": 12,
+   "status": "UNSUPPORTED"
+  }
+ },
+ "evidence": null,
+ "environment_metadata": {
+  "os": "Ubuntu 22.04.5 LTS",
+  "kernel": "6.18.44-fc-v880",
+  "git": "git version 2.34.1",
+  "python": "3.10.12",
+  "gxx": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "lean_selected": "unavailable",
+  "operator_default_lean_before": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "operator_default_lean_after": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "operator_default_unchanged": true,
+  "satisfied_profiles": [],
+  "missing_for_requested": [
+   "toolchain leanprover/lean4:v4.15.0 installed",
+   "lean 4.15.0 selected via ELAN_TOOLCHAIN",
+   "lake (Lean 4.15.0)"
+  ]
+ },
+ "environment_identity_sha256": "826c724e222dc2b462d707e7bc1088a1f43dc32a967dcaa058ded35b28191849"
+}

@@ -1,0 +1,120 @@
+{
+ "commit": "0f32802be06020a2c41bd95d38486ff2aa6c2d92",
+ "profile_requested": "auto",
+ "profile_chosen": "full",
+ "result": "PASS",
+ "stages": {
+  "S0_preflight": {
+   "rc": 0,
+   "seconds": 2,
+   "status": "PASS"
+  },
+  "S1_toolchain": {
+   "rc": 0,
+   "seconds": 0,
+   "status": "PASS"
+  },
+  "S2_source_identity": {
+   "rc": 0,
+   "seconds": 0,
+   "status": "PASS"
+  },
+  "S3_evidence_registry": {
+   "rc": 0,
+   "seconds": 0,
+   "status": "PASS"
+  },
+  "S4_lean_build": {
+   "rc": 0,
+   "seconds": 12,
+   "status": "PASS"
+  },
+  "S5a_gate_002a": {
+   "rc": 0,
+   "seconds": 3,
+   "status": "PASS"
+  },
+  "S5b_gate_002b": {
+   "rc": 0,
+   "seconds": 5,
+   "status": "PASS"
+  },
+  "S6_regenerate": {
+   "rc": 0,
+   "seconds": 275,
+   "status": "PASS"
+  },
+  "S7_controls": {
+   "rc": 0,
+   "seconds": 473,
+   "status": "PASS"
+  },
+  "S8_compare": {
+   "rc": 0,
+   "seconds": 0,
+   "status": "PASS"
+  },
+  "S9_tests": {
+   "rc": 0,
+   "seconds": 8,
+   "status": "PASS"
+  },
+  "S10_pristine": {
+   "rc": 0,
+   "seconds": 0,
+   "status": "PASS"
+  }
+ },
+ "evidence": {
+  "profile": "full",
+  "verified": [
+   "rlt-dsc-001/results/baseline_manifest.txt",
+   "rlt-dsc-001/results/constants.txt",
+   "rlt-dsc-001/results/emission.txt",
+   "rlt-dsc-001/results/extracted_sha256.txt",
+   "rlt-dsc-001/results/pos_reward.txt",
+   "rlt-dsc-001/results/pow_reward.txt",
+   "rlt-dsc-001/results/registration.txt",
+   "rlt-dsc-002/results/differential_pos.txt",
+   "rlt-dsc-002/results/lean_axioms.txt",
+   "rlt-dsc-002/results/lean_build.txt",
+   "rlt-dsc-002/results/lean_forbidden_scan.txt",
+   "rlt-dsc-002/results/lean_sha256.txt",
+   "rlt-dsc-002/results/rlt-dsc-001-rerun.txt",
+   "rlt-dsc-002a/results/f1_decoder_crosscheck.txt",
+   "rlt-dsc-002a/results/negative_controls.txt",
+   "rlt-dsc-002b/results/crosscheck_2b.txt",
+   "rlt-dsc-002b/results/doc_lint.txt",
+   "rlt-dsc-002b/results/identity_summary.txt",
+   "rlt-dsc-002b/results/negative_controls_2b.txt",
+   "rlt-dsc-002b/results/reproductions.txt"
+  ],
+  "not_in_profile": [],
+  "environment": {
+   "rlt-dsc-001/results/baseline_manifest.txt": {
+    "regenerated": "toolchain g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | Python 3.12.3",
+    "reference": "toolchain g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | Python 3.13.18",
+    "same_as_reference": false
+   }
+  },
+  "failures": []
+ },
+ "environment_metadata": {
+  "os": "Ubuntu 24.04.5 LTS",
+  "kernel": "6.18.44-fc-v880",
+  "git": "git version 2.43.0",
+  "python": "3.12.3",
+  "gxx": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "lean_selected": "Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)",
+  "operator_default_lean_before": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "operator_default_lean_after": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "operator_default_unchanged": true,
+  "satisfied_profiles": [
+   "lean",
+   "core",
+   "full"
+  ],
+  "missing_for_requested": []
+ },
+ "environment_identity_sha256": "9b0c33791fc74fd2b7cec9cc37058e705e1ce93aa68bbd33e6747e6c01b65711"
+}

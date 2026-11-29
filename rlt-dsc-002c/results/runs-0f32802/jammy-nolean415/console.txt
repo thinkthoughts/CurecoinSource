@@ -1,0 +1,21 @@
+[UNSUPPORTED] S0_preflight (rc=3)
+preflight: unsupported environment for profile 'lean' — no expensive stage run
+MISS [lean] toolchain leanprover/lean4:v4.15.0 installed: missing: elan toolchain install leanprover/lean4:v4.15.0
+MISS [lean] lean 4.15.0 selected via ELAN_TOOLCHAIN: warning: could not check for elan self-update: error during download
+MISS [lean] lake (Lean 4.15.0): warning: could not check for elan self-update: error during download
+MISS [full] Boost (system, filesystem, program_options, thread): /out/rlt-dsc-002c.FaUVwA/tmp/tmpf1lip3uh/p.cpp:1:10: fatal error: boost/filesystem.hpp: No such file or directory
+MISS [full] OpenSSL development (ssl, crypto): /out/rlt-dsc-002c.FaUVwA/tmp/tmpv9cbrsm3/p.cpp:1:10: fatal error: openssl/ssl.h: No such file or directory
+MISS [full] Berkeley DB C++ (db_cxx): /out/rlt-dsc-002c.FaUVwA/tmp/tmpn0filpnh/p.cpp:1:10: fatal error: db_cxx.h: No such file or directory
+MISS [full] zlib: /out/rlt-dsc-002c.FaUVwA/tmp/tmpszaot25a/p.cpp:1:10: fatal error: zlib.h: No such file or directory
+satisfied profiles: none; requested=lean chosen=lean -> UNSUPPORTED ENVIRONMENT
+missing for requested profile: toolchain leanprover/lean4:v4.15.0 installed; lean 4.15.0 selected via ELAN_TOOLCHAIN; lake (Lean 4.15.0)
+{
+ "commit": "0f32802be06020a2c41bd95d38486ff2aa6c2d92",
+ "profile_requested": "lean",
+ "profile_chosen": "lean",
+ "result": "UNSUPPORTED",
+ "environment_identity_sha256": "826c724e222dc2b462d707e7bc1088a1f43dc32a967dcaa058ded35b28191849"
+}
+  UNSUPPORTED S0_preflight (12s)
+workdir: /out/rlt-dsc-002c.FaUVwA
+pipeline exit=3

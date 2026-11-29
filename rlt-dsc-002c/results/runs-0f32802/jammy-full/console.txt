@@ -1,0 +1,18 @@
+[UNSUPPORTED] S0_preflight (rc=3)
+preflight: unsupported environment for profile 'full' — no expensive stage run
+MISS [full] Boost (system, filesystem, program_options, thread): /out/rlt-dsc-002c.r4F6gE/tmp/tmpovspcm4r/p.cpp:1:10: fatal error: boost/filesystem.hpp: No such file or directory
+MISS [full] OpenSSL development (ssl, crypto): /out/rlt-dsc-002c.r4F6gE/tmp/tmp66cffpyf/p.cpp:1:10: fatal error: openssl/ssl.h: No such file or directory
+MISS [full] Berkeley DB C++ (db_cxx): /out/rlt-dsc-002c.r4F6gE/tmp/tmpxo6s607z/p.cpp:1:10: fatal error: db_cxx.h: No such file or directory
+MISS [full] zlib: /out/rlt-dsc-002c.r4F6gE/tmp/tmpbtyyaaxh/p.cpp:1:10: fatal error: zlib.h: No such file or directory
+satisfied profiles: ['lean', 'core']; requested=full chosen=full -> UNSUPPORTED ENVIRONMENT
+missing for requested profile: Boost (system, filesystem, program_options, thread); OpenSSL development (ssl, crypto); Berkeley DB C++ (db_cxx); zlib
+{
+ "commit": "0f32802be06020a2c41bd95d38486ff2aa6c2d92",
+ "profile_requested": "full",
+ "profile_chosen": "full",
+ "result": "UNSUPPORTED",
+ "environment_identity_sha256": "d02170f5b3ef69817ebc5c898152138d4a5fd1ba6bf38a0fec09acff35c603dc"
+}
+  UNSUPPORTED S0_preflight (0s)
+workdir: /out/rlt-dsc-002c.r4F6gE
+pipeline exit=3

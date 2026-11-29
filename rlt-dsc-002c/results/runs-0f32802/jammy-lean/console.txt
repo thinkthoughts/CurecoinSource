@@ -1,0 +1,34 @@
+[PASS] S0_preflight (rc=0)
+[PASS] S1_toolchain (rc=0)
+[PASS] S2_source_identity (rc=0)
+[PASS] S3_evidence_registry (rc=0)
+[PASS] S4_lean_build (rc=0)
+[PASS] S5a_gate_002a (rc=0)
+[PASS] S5b_gate_002b (rc=0)
+[PASS] S6_regenerate (rc=0)
+[PASS] S7_controls (rc=0)
+[PASS] S8_compare (rc=0)
+[PASS] S9_tests (rc=0)
+[PASS] S10_pristine (rc=0)
+{
+ "commit": "0f32802be06020a2c41bd95d38486ff2aa6c2d92",
+ "profile_requested": "lean",
+ "profile_chosen": "lean",
+ "result": "PASS",
+ "environment_identity_sha256": "e71eb22b3ad472472644a2ad41e9eb28febd5e35dac7eef8b08a8d414afce04f"
+}
+  PASS        S0_preflight (0s)
+  PASS        S1_toolchain (1s)
+  PASS        S2_source_identity (0s)
+  PASS        S3_evidence_registry (0s)
+  PASS        S4_lean_build (7s)
+  PASS        S5a_gate_002a (3s)
+  PASS        S5b_gate_002b (5s)
+  PASS        S6_regenerate (78s)
+  PASS        S7_controls (473s)
+  PASS        S8_compare (0s)
+  PASS        S9_tests (7s)
+  PASS        S10_pristine (1s)
+  evidence verified=11 not_in_profile=['rlt-dsc-001/results/baseline_manifest.txt', 'rlt-dsc-001/results/constants.txt', 'rlt-dsc-001/results/emission.txt', 'rlt-dsc-001/results/extracted_sha256.txt', 'rlt-dsc-001/results/pos_reward.txt', 'rlt-dsc-001/results/pow_reward.txt', 'rlt-dsc-001/results/registration.txt', 'rlt-dsc-002/results/differential_pos.txt', 'rlt-dsc-002/results/rlt-dsc-001-rerun.txt'] failures=[]
+workdir: /out/rlt-dsc-002c.WL25LZ
+pipeline exit=0

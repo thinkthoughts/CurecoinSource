@@ -85,13 +85,32 @@ Regeneration writes only to an out-of-tree directory, and the gates check the pr
 
 A negative control counts only if three things match the values registered in `registry/control_expectations_2b.json`, taken from the verified committed record: its exit status, its **exact** failing-stage set, and the expected detection text. Any other outcome is reported as a missed detection or an unrelated failure. Legacy-format records are regenerated out of tree and compared byte-identically.
 
-## 3. Executions
+## 3. Executions (actual)
 
-See §5 for the recorded runs.
+All runs used `rlt-dsc-002c/ci/run_002c.sh` on commit **`0f32802be06020a2c41bd95d38486ff2aa6c2d92`**, inside Docker containers with networking disabled (`--network none`), on one host. Records are in `rlt-dsc-002c/results/runs-0f32802/<run>/`: `console.txt`, `run_record.json`, `preflight.json`, stage logs and `controls_2c.txt`.
+
+| Run | Environment | Profile | Result | Evidence regenerated and verified | Lean selected / operator default |
+| --- | --- | --- | --- | --- | --- |
+| `jammy-full` | 22.04.5, Git 2.34.1, Python 3.10.12, GCC 11.4.0, no Boost/OpenSSL-dev/BDB | full (requested) | **exit 3 UNSUPPORTED** at preflight (0 s); missing Boost, OpenSSL dev, Berkeley DB C++, zlib | — | 4.15.0 / 4.36.0, unchanged |
+| `jammy-nolean415` | as above, Lean 4.15.0 toolchain removed | lean (requested) | **exit 3 UNSUPPORTED** at preflight; missing toolchain 4.15.0 | — | — / 4.36.0, unchanged |
+| `jammy-auto` | as above | core (auto) | **exit 0 PASS**, 12/12 stages | 19 of 19 in profile (differential not in profile) | 4.15.0 / 4.36.0, unchanged |
+| `jammy-lean` | as above | lean | **exit 0 PASS**, 12/12 stages | 11 of 11 in profile (8 RLT-DSC-001 compiled files and the differential not in profile) | 4.15.0 / 4.36.0, unchanged |
+| `noble-auto` | 24.04.5, Git 2.43.0, Python 3.12.3, GCC 13.3.0, all node-build libraries | full (auto) | **exit 0 PASS**, 12/12 stages | 20 of 20 (including the node build and the 6,000-case differential) | 4.15.0 / 4.36.0, unchanged |
+
+In every PASS run:
+- Both legacy gates passed on the pristine tree: RLT-DSC-002a with 544 checks over 167 declarations and 42 statements; RLT-DSC-002b with 603 constants, 338 safe, 265 compiler artefacts, 16 modules and 61 statements.
+- Controls: baseline verified, 45 of 45 negative controls with the intended exact stage set, none missed, none unrelated.
+- The regenerated legacy-format reproduction and control records were byte-identical to the committed ones.
+- The tree-listing and fail-closed tests passed (7 and 7). On Git 2.34, T2a passed against the fixture and T2b was skipped, as designed.
+- S10 confirmed no tracked file changed.
+
+The regenerated `toolchain` line was reported as environment metadata, different from the reference line in both distributions, and required to match in neither. Environment identities: 22.04 `e71eb22b…` (the same for both 22.04 PASS runs); 24.04 `9b0c3379…`.
+
+**Proposed only (not executed):** other distributions, other architectures, Git versions below 2.34, and the operator's own VPS. The preflight would classify missing prerequisites on those systems as exit 3; whether every stage passes there is untested.
 
 ## 4. Remaining limitations
 
-- **Independent acceptance pending.** All executions in §5 are self-executions on one physical host (native 24.04 and Docker containers). The VPS has not yet run the RLT-DSC-002c runner.
+- **Independent acceptance pending.** All executions in §3 are self-executions on one physical host, in Docker containers. The VPS has not yet run the RLT-DSC-002c runner.
 - **Container equivalence is constructed.** The 22.04 container reproduces the reported versions and the reported failure pattern, but it is a container on a 24.04 kernel, not the operator's VPS.
 - **Legacy pipelines stay non-portable.** `rlt-dsc-001/run_all.sh`, `rlt-dsc-002/run_all.sh`, and the RLT-DSC-002a/2b `run_ci*.sh` keep their Git ≥ 2.36 requirement and their in-place regeneration. They are preserved as historical records; `run_002c.sh` supersedes them for reproduction.
 - **Profile coverage differs.** On `lean`, the RLT-DSC-001 compiled evidence (8 files) and the differential (1 file) are not regenerated. On `core`, the differential is not regenerated. Both gates still verify their committed hashes. The run record lists exactly what was regenerated.
