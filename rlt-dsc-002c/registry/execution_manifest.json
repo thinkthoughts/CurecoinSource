@@ -1,0 +1,7 @@
+{
+ "rlt-dsc-001/results/baseline_manifest.txt#environment-lines": "6548e903bc7a7a4f3a9086889146ae79576e9131da340a1eef74061744d4309a",
+ "rlt-dsc-002a/results/ci_negative_control.txt": "639af4b3ea12b89c069ece21c98949365f57cb577284a3828551a11cbf429d37",
+ "rlt-dsc-002a/results/ci_record.json": "9ee7c722a2cd260d6abff684609121b44a010beae0c3a46cba5d0365b5e0de03",
+ "rlt-dsc-002b/results/ci_isolation_finding.txt": "d46b57ceaa911d8fb232cf1501e5c8691071f6ab215313ce008efbf5ccb2febd",
+ "rlt-dsc-002b/results/ci_record_2b.json": "16ed5f701f45e28bf53c95dd766b06e890273ada0eecf09e560b71286915b78b"
+}

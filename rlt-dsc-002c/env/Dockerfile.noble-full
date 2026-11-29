@@ -1,0 +1,19 @@
+# RLT-DSC-002c: Ubuntu 24.04 with every dependency of the full profile
+# (node build: Boost, OpenSSL, Berkeley DB), Lean 4.15.0 and Lean 4.36.0 default.
+FROM ubuntu:24.04
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      git python3 build-essential binutils curl zstd ca-certificates \
+      libboost-all-dev libssl-dev libdb++-dev && rm -rf /var/lib/apt/lists/*
+# Optional extra CA (e.g. a TLS-intercepting build proxy), supplied as a BuildKit secret:
+#   docker build --secret id=extraca,src=/path/ca.crt ...
+RUN --mount=type=secret,id=extraca,required=false \
+    if [ -s /run/secrets/extraca ]; then cat /run/secrets/extraca >> /etc/ssl/certs/ca-certificates.crt; fi
+RUN useradd -m rlt
+USER rlt
+WORKDIR /home/rlt
+RUN curl -sSfL -o elan-init.sh https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh && \
+    sh elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0 && \
+    /home/rlt/.elan/bin/elan toolchain install leanprover/lean4:v4.36.0 && \
+    /home/rlt/.elan/bin/elan toolchain install leanprover/lean4:v4.15.0 && rm elan-init.sh
+ENV PATH=/home/rlt/.elan/bin:$PATH

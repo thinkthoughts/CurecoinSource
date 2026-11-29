@@ -1,0 +1,335 @@
+{
+ "_doc": "RLT-DSC-002c K6: exact expected outcome of every RLT-DSC-002b control on a verified positive baseline, registered from the committed verified record rlt-dsc-002b/results/negative_controls_2b.txt (46 ok rows). A control passes only if its exit status and its failing-stage set equal these values and its expected detection text appears.",
+ "controls": {
+  "P0 positive control": {
+   "exit": 0,
+   "failed_stages": []
+  },
+  "H1 manifest empty": {
+   "exit": 1,
+   "failed_stages": [
+    "E_evidence"
+   ]
+  },
+  "H1 manifest incomplete (one entry removed)": {
+   "exit": 1,
+   "failed_stages": [
+    "E_evidence"
+   ]
+  },
+  "H1 manifest expanded (unregistered file added)": {
+   "exit": 1,
+   "failed_stages": [
+    "E_evidence"
+   ]
+  },
+  "H1 manifest duplicated key (wrong hash first)": {
+   "exit": 1,
+   "failed_stages": [
+    "E_evidence"
+   ]
+  },
+  "H1 manifest invalid path with '..'": {
+   "exit": 1,
+   "failed_stages": [
+    "E_evidence"
+   ]
+  },
+  "H1 manifest absolute path outside root": {
+   "exit": 1,
+   "failed_stages": [
+    "E_evidence"
+   ]
+  },
+  "H1 manifest incorrect hash": {
+   "exit": 1,
+   "failed_stages": [
+    "E_evidence"
+   ]
+  },
+  "H1 manifest malformed hash (uppercase)": {
+   "exit": 1,
+   "failed_stages": [
+    "E_evidence"
+   ]
+  },
+  "H1 symlinked evidence file": {
+   "exit": 1,
+   "failed_stages": [
+    "E_evidence"
+   ]
+  },
+  "H1 inventory edited (line removed)": {
+   "exit": 1,
+   "failed_stages": [
+    "E_evidence"
+   ]
+  },
+  "H1 inventory emptied": {
+   "exit": 1,
+   "failed_stages": [
+    "E_evidence"
+   ]
+  },
+  "H2 excluded name pattern '_hidden' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'inj' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'injEq' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'sizeOf_spec' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'noConfusionType' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'below' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'brecOn' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'binductionOn' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'ibelow' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'induct' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'mutual_induct' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'eq_def' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'casesOn' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'recOn' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'rec' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'noConfusion' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'ctorIdx' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'eq_7' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'match_7' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 excluded name pattern 'proof_7' (doc-comment axiom + False theorem)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 env-flag exclusion (markAuxRecursor via import Lean)": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "H2 proof-term change with statement unchanged": {
+   "exit": 1,
+   "failed_stages": [
+    "D_declaration_identity"
+   ]
+  },
+  "C sorry in headline proof": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "C native_decide": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "C weakened headline statement": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity"
+   ]
+  },
+  "C definition drift (proofs intact)": {
+   "exit": 1,
+   "failed_stages": [
+    "D_declaration_identity"
+   ]
+  },
+  "C deleted theorem": {
+   "exit": 1,
+   "failed_stages": [
+    "B_build",
+    "L_lean_gate",
+    "D_declaration_identity"
+   ]
+  },
+  "C authored unsafe def": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "C authored partial def": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "C implemented_by": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate",
+    "D_declaration_identity",
+    "T_token_scan"
+   ]
+  },
+  "C statement tampered": {
+   "exit": 1,
+   "failed_stages": [
+    "L_lean_gate"
+   ]
+  },
+  "C identity registry tampered": {
+   "exit": 1,
+   "failed_stages": [
+    "I_identity",
+    "D_declaration_identity"
+   ]
+  },
+  "C build break": {
+   "exit": 1,
+   "failed_stages": [
+    "B_build"
+   ]
+  },
+  "C evidence content tampered": {
+   "exit": 1,
+   "failed_stages": [
+    "E_evidence"
+   ]
+  }
+ }
+}
