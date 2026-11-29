@@ -34,12 +34,19 @@ with tempfile.TemporaryDirectory() as t:
     subprocess.run(["git", "-C", t, "add", "-A"], check=True)
     subprocess.run(["git", "-C", t, "commit", "-qm", "x"], check=True, env=env)
     mine = run(["--repo", t, "HEAD"])
+    fixture = os.path.join(here, "..", "registry", "tree_listing_fixture.bin")
+    if os.environ.get("RLT_RECORD_FIXTURE") == "1" and has_format:
+        ref = subprocess.run(["git", "-C", t, "ls-tree", "-r", "HEAD", "--format=%(objectname) %(path)"], capture_output=True, check=True).stdout
+        open(fixture, "wb").write(ref)
+    fx = open(fixture, "rb").read()
+    check(f"T2a quoting equals the committed Git-2.43 --format fixture ({len(names)} awkward paths; every Git version)",
+          mine.returncode == 0 and mine.stdout == fx, hashlib.sha256(fx).hexdigest()[:16])
     if has_format:
         ref = subprocess.run(["git", "-C", t, "ls-tree", "-r", "HEAD", "--format=%(objectname) %(path)"], capture_output=True, check=True).stdout
-        check(f"T2 quoting equals git --format on {len(names)} awkward paths", mine.returncode == 0 and mine.stdout == ref)
+        check(f"T2b quoting equals live git --format on {len(names)} awkward paths", mine.returncode == 0 and mine.stdout == ref)
     else:
         nl = mine.stdout.count(b"\n")
-        print(f"skip T2 quoting comparison (local git lacks --format); listing produced exit={mine.returncode} lines={nl}")
+        print(f"skip T2b live comparison (local git lacks --format); listing produced exit={mine.returncode} lines={nl}")
     p = run(["--repo", t, "no-such-revision"])
     check("T3a unknown revision fails closed", p.returncode == 1 and p.stdout == b"")
     empty = subprocess.run(["git", "-C", t, "mktree"], input=b"", capture_output=True, check=True).stdout.decode().strip()

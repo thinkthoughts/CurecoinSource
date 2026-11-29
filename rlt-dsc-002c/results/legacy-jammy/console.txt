@@ -1,0 +1,86 @@
+Note: switching to '08c26b7d3ac2af6a4c498eb4a5b4772bea5d4833'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[FAIL] S0_identity (rc=1)
+[PASS] S1_upstream_unchanged (rc=0)
+[FAIL] S2_dsc001_evidence (rc=1)
+[FAIL] S3_dsc002_evidence (rc=2)
+[PASS] S4_dsc002a_f1 (rc=0)
+[FAIL] S5_dsc002a_gate (rc=1)
+[PASS] S6_dsc002b_records (rc=0)
+[FAIL] S7_dsc002b_gate (rc=1)
+[FAIL] S8_reproductions_and_controls (rc=1)
+[FAIL] S9_dsc002a_pipeline_at_b6c278c (rc=1)
+{
+ "commit": "08c26b7d3ac2af6a4c498eb4a5b4772bea5d4833",
+ "tree": "48bdd514f2336d268bb51cf487d9a58d446bac4f",
+ "stages": {
+  "S0_identity": {
+   "rc": 1,
+   "seconds": 0,
+   "ok": false
+  },
+  "S1_upstream_unchanged": {
+   "rc": 0,
+   "seconds": 0,
+   "ok": true
+  },
+  "S2_dsc001_evidence": {
+   "rc": 1,
+   "seconds": 1,
+   "ok": false
+  },
+  "S3_dsc002_evidence": {
+   "rc": 2,
+   "seconds": 7,
+   "ok": false
+  },
+  "S4_dsc002a_f1": {
+   "rc": 0,
+   "seconds": 4,
+   "ok": true
+  },
+  "S5_dsc002a_gate": {
+   "rc": 1,
+   "seconds": 6,
+   "ok": false
+  },
+  "S6_dsc002b_records": {
+   "rc": 0,
+   "seconds": 11,
+   "ok": true
+  },
+  "S7_dsc002b_gate": {
+   "rc": 1,
+   "seconds": 5,
+   "ok": false
+  },
+  "S8_reproductions_and_controls": {
+   "rc": 1,
+   "seconds": 468,
+   "ok": false
+  },
+  "S9_dsc002a_pipeline_at_b6c278c": {
+   "rc": 1,
+   "seconds": 76,
+   "ok": false
+  }
+ },
+ "result": "FAIL"
+}
+workdir: /out/rlt-dsc-ci2b.Zd6NJl
+pipeline exit=1
